@@ -1,0 +1,81 @@
+# Mutation Comparator V1
+# Compares two DNA sequences and detects substitution mutations.
+
+VALID_BASES = {"A", "T", "C", "G"}
+
+
+def is_valid_sequence(sequence):
+    """Check if a DNA sequence contains only valid nucleotides."""
+    for base in sequence:
+        if base not in VALID_BASES:
+            return False
+    return True
+
+
+def compare_sequences(reference, sample):
+    """Compare two DNA sequences and return a list of mutations."""
+    mutations = []
+
+    for i in range(len(reference)):
+        if reference[i] != sample[i]:
+            mutations.append(
+                {
+                    "position": i + 1,
+                    "reference": reference[i],
+                    "sample": sample[i],
+                    "type": "Substitution"
+                }
+            )
+
+    return mutations
+
+
+def main():
+    print("=" * 40)
+    print("      DNA Mutation Comparator V1")
+    print("=" * 40)
+
+    reference = input("Enter Reference DNA Sequence: ").strip().upper()
+    sample = input("Enter Sample DNA Sequence: ").strip().upper()
+
+    # Validation
+    if not is_valid_sequence(reference):
+        print("\nError: Reference sequence contains invalid characters.")
+        return
+
+    if not is_valid_sequence(sample):
+        print("\nError: Sample sequence contains invalid characters.")
+        return
+
+    if len(reference) != len(sample):
+        print("\nError: Sequences must be the same length in Version 1.")
+        return
+
+    mutations = compare_sequences(reference, sample)
+
+    print("\n----- Mutation Report -----")
+
+    if not mutations:
+        print("No mutations detected.")
+    else:
+        for mutation in mutations:
+            print(
+                f"Position {mutation['position']}: "
+                f"{mutation['reference']} -> {mutation['sample']} "
+                f"({mutation['type']})"
+            )
+
+    total = len(mutations)
+    mutation_rate = (total / len(reference)) * 100
+
+    print("\nSummary")
+    print("-" * 20)
+    print(f"Sequence Length : {len(reference)}")
+    print(f"Total Mutations : {total}")
+    print(f"Mutation Rate   : {mutation_rate:.2f}%")
+
+    print("\nComparison Complete!")
+
+
+if __name__ == "__main__":
+    main()
