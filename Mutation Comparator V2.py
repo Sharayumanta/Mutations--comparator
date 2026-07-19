@@ -12,6 +12,21 @@ def is_valid_sequence(sequence):
     return True
 
 
+
+def mutation_type(reference_base, sample_base):
+    transitions = {
+        ("A", "G"),
+        ("G", "A"),
+        ("C", "T"),
+        ("T", "C")
+    }
+
+    if (reference_base, sample_base) in transitions:
+        return "Transition"
+
+    return "Transversion"
+
+
 def compare_sequences(reference, sample):
     """Compare two DNA sequences and identify mutations."""
 
@@ -32,10 +47,11 @@ def compare_sequences(reference, sample):
         else:
             substitutions += 1
             mutations.append({
-                "type": "Substitution",
-                "position": i + 1,
-                "reference": reference[i],
-                "sample": sample[i]
+               "type": "Substitution",
+               "position": i + 1,
+               "reference": reference[i],
+               "sample": sample[i],
+               "mutation_class": mutation_type(reference[i], sample[i])
             })
 
     # Detect insertions
@@ -83,7 +99,7 @@ def print_report(mutations, substitutions, insertions, deletions, similarity):
                 print("Substitution")
                 print(f"Position : {mutation['position']}")
                 print(f"Reference: {mutation['reference']}")
-                print(f"Sample   : {mutation['sample']}")
+                print(f"Class    : {mutation['mutation_class']}") 
 
             elif mutation["type"] == "Insertion":
                 print("Insertion")
